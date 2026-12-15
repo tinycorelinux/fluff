@@ -1,9 +1,14 @@
 // Fluff  -- A fast, light utility for files 
 // See About_text below for copyright and distribution license
 
-#define APP_VER "1.1.7" // Last update 2025-05-03
+#define APP_VER "1.1.8" // Last update 2026-12-15
 
-/* Version 1.1.7 updated 2025-05-03 by Michael Losh and Juanito
+/* Version 1.1.8 updated 2026-12-15 by Nikolai Maltsev
+ * Initialize selected-file pointer to prevent segmentation fault during startup
+ * Reset selected-file pointer when repopulating the file list
+ * Guard against NULL selected-file pointer when updating the button bar
+
+ * Version 1.1.7 updated 2025-05-03 by Michael Losh and Juanito
  * Update to 'compileit' build script flags for other platforms
  * Aliased vposition func name to position to support FLTK 1.3 needed for 32-bit x86 version. 
  
