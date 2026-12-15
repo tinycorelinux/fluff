@@ -1974,6 +1974,7 @@ void File_Detail_List_Browser::populate(file_item* dir_fi_p)
     }
     file_item* file_p = NULL; // dir_fi_p->child_fi_p;
     //Fl_Multi_Browser* p = MainWnd_p->list_p;
+    MainWnd_p->sel_fi_p = NULL;  // Previous selection is no longer valid
     clear();
 
     get_child_file_items(dir_fi_p);
@@ -3092,7 +3093,8 @@ void Manage_Filetypes_Window::setup(void)
 
 void Fluff_Window::update_btnbar(void) 
 {
-    int have_sel = (MainWnd_p->list_p->num_selected() > 0);
+    int have_sel = (MainWnd_p->list_p->num_selected() > 0
+                && MainWnd_p->sel_fi_p != NULL);
     enable_menu_item(dirtree_right_click_menu, COPY_TO_MENU_ITEM_INDEX, have_sel);
     enable_menu_item(dirtree_right_click_menu, MOVE_TO_MENU_ITEM_INDEX, have_sel);
     
@@ -3592,6 +3594,7 @@ Fluff_Window::Fluff_Window()
         mainwnd_status_lbl_p = NULL;
         files_info_lbl_p = NULL;
         seldir_fi_p = NULL;
+        sel_fi_p = NULL; // Initialize selected-file pointer
         targdir_fi_p = NULL;
         fprops_p = NULL;
         rename_inp_p = NULL;
